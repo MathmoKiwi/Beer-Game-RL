@@ -21,9 +21,10 @@ if not os.path.exists(logdir):
 
 vec_env.reset()
 
-models_path = "E:/SC_Beer_Game_Python-main/SC_Beer_Game_Python-main/models/1721960641/900000.zip"
+models_path = "a4e8.zip"  # bundled copy of models/1721960641/900000.zip
 
-model = RecurrentPPO.load(models_path, env=vec_env, verbose=1, tensorboard_log=logdir, learning_rate= 0.00002)
+# custom_objects: the zip stores clip_range (the constant 0.2) as Python 3.11 bytecode, which crashes Python 3.12+
+model = RecurrentPPO.load(models_path, env=vec_env, verbose=1, tensorboard_log=logdir, learning_rate= 0.00002, custom_objects={"clip_range": 0.2})
 
 #model = RecurrentPPO('MlpLstmPolicy', vec_env, verbose=1, tensorboard_log=logdir, learning_rate= 0.0002)
 

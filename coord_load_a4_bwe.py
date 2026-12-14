@@ -2,7 +2,7 @@ import random
 random.seed(10)
 from sb3_contrib import RecurrentPPO
 from stable_baselines3.common.evaluation import evaluate_policy
-from BG_RL_a4_obs8_env_exc2 import BeerGameEnv
+from BG_RL_a4_obs8_env_bwe import BeerGameEnv  # BG_RL_a4_obs8_env_exc2 is not in the repository
 
 vec_env = BeerGameEnv()
 
@@ -18,7 +18,7 @@ vec_env = BeerGameEnv()
 #models_path = "E:/Beer-Game-RL-main (1)/Beer-Game-RL-main/models/1724027336/560000.zip"
 
 #alpha=0
-#models_path = "E:/Beer-Game-RL-main (1)/Beer-Game-RL-main/models/1723993355/700000.zip"
+models_path = "model_a4.zip"  # bundled copy of models/1723993355/700000.zip
 
 
 model = RecurrentPPO.load(models_path, env=vec_env)
