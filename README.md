@@ -1,3 +1,13 @@
+# Setup:
+
+Tested on Linux with Python 3.11–3.14. Install the packages, then run the scripts from the repository folder (the paths in the scripts are relative to it):
+
+```
+pip install -r requirements.txt
+```
+
+The coord_load_*.py scripts load the bundled models (coord_load_a1.py loads model_a1.zip, and so on). coord_load_a4.py loads **a4e8.zip**. **model_a4.zip** is a4e8.zip fine-tuned with coord_learn_a4lstm_f_bwe.py with alpha = 0 (BG_RL_a4_obs8_env_bwe.py now has alpha = 0.02). It is loaded by coord_load_a4_bwe.py, whose test environment (BG_RL_a4_obs8_env_exc2) is not in the repository. That script therefore runs in the training environment BG_RL_a4_obs8_env_bwe, so its total costs use the training backlog rate of 1000 and its mean_reward includes the alpha = 0.02 bullwhip term.
+
 # General info:
 ### Agents/players files:
 
@@ -72,7 +82,7 @@ At initialization the basic parameters of the system are defined. The ```reset()
 ```self.ret.backlograte = 10 #10 #10000```
 
 
-**coord_learn_a4lstm.py** - a file for RPPO model training. LSTM is used in name to highlight that RNN neurla network is used in RPPO algorithm. The model is saved in a folder in 'start time' format, logs saved to a separate folder with the same name format. You can use tensorboard from the terminal for monitoring. Format : ```tensorboard --logdir E:\SC_Beer_Game_Python-main\SC_Beer_Game_Python-main\logs\1722036055\RPPO_0```
+**coord_learn_a4lstm.py** - a file for RPPO model training. LSTM is used in name to highlight that RNN neurla network is used in RPPO algorithm. The model is saved in a folder in 'start time' format, logs saved to a separate folder with the same name format. You can use tensorboard from the terminal for monitoring. Format : ```tensorboard --logdir logs/1722036055/RPPO_0```
 
 
 **coord_load_a4.py** - a file for model loading and testing  (model location path should be specified), 20 replications for testing ```mean_reward, std_reward = evaluate_policy(model, vec_env, n_eval_episodes=20)```

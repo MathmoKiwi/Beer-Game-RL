@@ -7,7 +7,7 @@ from BG_RL_a3_obs8_env import BeerGameEnv
 vec_env = BeerGameEnv()
 
 #models_path = "E:/Beer-Game-RL-main (1)/Beer-Game-RL-main/models/1723987174/680000.zip"
-models_path = "E:/Beer-Game-RL-main (1)/Beer-Game-RL-main/models/1723990667/500000.zip"
+models_path = "model_a3.zip"  # bundled copy of models/1723990667/500000.zip
 
 model = RecurrentPPO.load(models_path, env=vec_env)
 

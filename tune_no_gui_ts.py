@@ -126,8 +126,7 @@ def run_simulation(parameters, trace=False):
 
             if trace:
                 print(f"plant_inventory_raw_start: {plant.inventory_raw}")
-                print(f"plant_inventory_finished_start: {
-                      plant.inventory_finished}")
+                print(f"plant_inventory_finished_start: {plant.inventory_finished}")
 
             plant.update_costs()
             plant.production = max(
@@ -139,8 +138,7 @@ def run_simulation(parameters, trace=False):
 
             if trace:
                 print(f"plant_inventory_raw_end: {plant.inventory_raw}")
-                print(f"plant_inventory_finished_end: {
-                      plant.inventory_finished}")
+                print(f"plant_inventory_finished_end: {plant.inventory_finished}")
                 print(f"plant_backlogtotal: {plant.backlogtotal}")
                 print(f"plant_totalcosts: {plant.costs}")
                 print(f"plant_production: {plant.production}")
